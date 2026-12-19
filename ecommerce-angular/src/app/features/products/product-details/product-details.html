@@ -1,0 +1,73 @@
+<h1>Product Details</h1>
+
+@if (product) {
+
+  <div class="product-details">
+
+    <div class="product-image">
+      <img
+        [src]="product.imageUrl"
+        [alt]="product.title"
+      />
+    </div>
+
+    <div class="product-info">
+
+      <h2>{{ product.title }}</h2>
+
+      <p>
+        Brand: {{ product.brand }}
+      </p>
+
+      <p>
+        Color: {{ product.color }}
+      </p>
+
+      <p>
+        {{ product.description }}
+      </p>
+
+      <p>
+        Price: ₹{{ product.price }}
+      </p>
+
+      <p>
+        Discounted Price: ₹{{ product.discountedPrice }}
+      </p>
+
+      <p>
+        Discount: {{ product.discountPersent }}%
+      </p>
+
+      <p>
+        Available Quantity: {{ product.quantity }}
+      </p>
+
+      <div>
+        <h3>Available Sizes</h3>
+
+        @for (size of product.sizes; track size) {
+          <button>
+            {{ size }}
+          </button>
+        }
+      </div>
+
+      <br>
+
+      <button
+        type="button"
+        (click)="addToCart()"
+      >
+        Add to Cart
+      </button>
+
+    </div>
+
+  </div>
+
+} @else {
+
+  <p>Loading product...</p>
+
+}

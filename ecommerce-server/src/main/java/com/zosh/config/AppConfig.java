@@ -21,14 +21,24 @@ import jakarta.servlet.http.HttpServletRequest;
 public class AppConfig {
 	
 	@Bean
+	public PasswordEncoder passwordEncoder() {
+		return new BCryptPasswordEncoder();
+	}
+
+	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 		
 		http.sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS)
 		.and()
 		.authorizeHttpRequests(Authorize -> Authorize
-				.requestMatchers("/api/**").authenticated()
-				.anyRequest().permitAll()
-				)
+			.requestMatchers(
+				HttpMethod.GET,
+				"/api/products",
+				"/api/products/**"
+			).permitAll()
+			.requestMatchers("/api/**").authenticated()
+			.anyRequest().permitAll()
+		)
 		.addFilterBefore(new JwtTokenValidator(), BasicAuthenticationFilter.class)
 		.csrf().disable()
 		.cors().configurationSource(new CorsConfigurationSource() {
@@ -65,11 +75,6 @@ public class AppConfig {
 		
 		return http.build();
 		
-	}
-	
-	@Bean
-	public PasswordEncoder passwordEncoder() {
-		return new BCryptPasswordEncoder();
 	}
 
 }

@@ -1,0 +1,18 @@
+<div
+  class="product-card" [routerLink]="['/products', product.id]"
+>
+  
+  <img
+    [src]="product.imageUrl"
+    [alt]="product.title"
+  >
+
+  <h2>{{ product.title }}</h2>
+
+  <p>{{ product.brand }}</p>
+
+  <p>₹{{ product.price }}</p>
+
+  <p>{{ product.color }}</p>
+
+</div>
